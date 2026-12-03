@@ -4,478 +4,598 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Adrianna Land | Creative Portfolio</title>
+<meta name="description" content="Adrianna Land's marketing and entrepreneurship portfolio at Baylor University.">
+<title>Adrianna Land | Portfolio</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --bg: #f8f5f0;
-  --paper: #fffdf9;
-  --ink: #352a25;
-  --muted: #81756e;
-  --accent: #b77e73;
-  --line: #e6ddd5;
-  --soft: #eee3dc;
+  --bg:#faf7f2;
+  --paper:#fffdf9;
+  --ink:#382d27;
+  --muted:#81756e;
+  --rose:#b98279;
+  --blush:#ead9d2;
+  --line:#e8dfd7;
+  --card:#fffdf9;
+  --shadow:0 12px 35px rgba(56,45,39,.07);
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+[data-theme="dark"] {
+  --bg:#211d1a;
+  --paper:#2c2622;
+  --ink:#f5eee7;
+  --muted:#c0b2a8;
+  --rose:#d5a49a;
+  --blush:#57413b;
+  --line:#51443d;
+  --card:#302925;
+  --shadow:0 12px 35px rgba(0,0,0,.2);
+}
 
-html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+* {box-sizing:border-box;margin:0;padding:0}
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:90px;
+}
 
 body {
-  background: var(--bg);
-  color: var(--ink);
-  font-family: "DM Sans", sans-serif;
-  line-height: 1.7;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"DM Sans",sans-serif;
+  line-height:1.7;
+  transition:background .25s,color .25s;
 }
 
-a { color: inherit; text-decoration: none; }
+a {color:inherit;text-decoration:none}
+img {display:block;max-width:100%}
+button {font:inherit}
 
-img { display: block; max-width: 100%; }
-
-.container { width: min(1160px, 88%); margin: auto; }
-
-.serif { font-family: "Playfair Display", serif; }
+.container {
+  width:min(1120px,88%);
+  margin:auto;
+}
 
 .eyebrow {
-  text-transform: uppercase;
-  letter-spacing: .2em;
-  font-size: .7rem;
-  font-weight: 700;
-  color: var(--accent);
+  color:var(--rose);
+  font-size:.7rem;
+  font-weight:700;
+  letter-spacing:.19em;
+  text-transform:uppercase;
 }
 
+h1,h2,h3 {
+  font-family:"Playfair Display",serif;
+  font-weight:500;
+  line-height:1.15;
+}
+
+section {padding:90px 0}
+
+.section-title {
+  font-size:clamp(2.2rem,4vw,3.3rem);
+  margin:12px 0 16px;
+}
+
+.section-intro {
+  color:var(--muted);
+  max-width:620px;
+  margin-bottom:38px;
+}
+
+/* Navigation */
+
 header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: rgba(248,245,240,.96);
-  border-bottom: 1px solid var(--line);
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:var(--bg);
+  border-bottom:1px solid var(--line);
 }
 
 nav {
-  min-height: 76px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  min-height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
 }
 
 .logo {
-  font-family: "Playfair Display", serif;
-  font-size: 1.35rem;
+  font-family:"Playfair Display",serif;
+  font-size:1.35rem;
+  white-space:nowrap;
 }
 
 .nav-links {
-  display: flex;
-  gap: 28px;
-  list-style: none;
+  display:flex;
+  align-items:center;
+  gap:25px;
+  list-style:none;
 }
 
 .nav-links a {
-  font-size: .78rem;
-  color: var(--muted);
+  color:var(--muted);
+  font-size:.8rem;
 }
 
-.nav-links a:hover { color: var(--accent); }
+.nav-links a:hover {color:var(--rose)}
 
-/* HERO */
+.theme-toggle {
+  background:var(--paper);
+  color:var(--ink);
+  border:1px solid var(--line);
+  border-radius:30px;
+  padding:8px 13px;
+  cursor:pointer;
+  font-size:.76rem;
+  white-space:nowrap;
+}
 
-.hero { padding: 100px 0 110px; }
+/* Buttons */
+
+.button-row {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+.button {
+  display:inline-block;
+  padding:12px 21px;
+  background:var(--ink);
+  color:var(--bg);
+  border:1px solid var(--ink);
+  font-size:.77rem;
+  font-weight:600;
+  transition:.2s;
+}
+
+.button:hover {
+  background:var(--rose);
+  border-color:var(--rose);
+  color:white;
+  transform:translateY(-2px);
+}
+
+.button.secondary {
+  background:transparent;
+  color:var(--ink);
+  border-color:var(--line);
+}
+
+/* Hero */
+
+.hero {padding:85px 0 100px}
 
 .hero-grid {
-  display: grid;
-  grid-template-columns: 1.1fr .9fr;
-  align-items: center;
-  gap: 85px;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;
+  gap:65px;
 }
 
 .hero h1 {
-  font-family: "Playfair Display", serif;
-  font-weight: 400;
-  font-size: clamp(4rem, 8vw, 7.2rem);
-  line-height: .99;
-  letter-spacing: -.055em;
-  margin: 23px 0;
+  font-size:clamp(3.7rem,7vw,6.2rem);
+  letter-spacing:-.045em;
+  line-height:1.02;
+  margin:18px 0 23px;
 }
 
-.hero h1 em {
-  color: var(--accent);
-  font-weight: 400;
-}
+.hero h1 span {color:var(--rose)}
 
 .hero-description {
-  max-width: 500px;
-  color: var(--muted);
-  font-size: 1rem;
-  margin-bottom: 30px;
+  color:var(--muted);
+  max-width:530px;
+  font-size:1rem;
+  margin-bottom:30px;
 }
 
-.hero-links { display: flex; gap: 24px; flex-wrap: wrap; }
-
-.text-link {
-  font-size: .78rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .08em;
-  padding-bottom: 5px;
-  border-bottom: 1px solid var(--accent);
+.hero-photo-wrap {
+  position:relative;
+  max-width:420px;
+  margin-left:auto;
 }
 
-.hero-image {
-  height: 540px;
-  width: 100%;
-  object-fit: cover;
-  object-position: center top;
+.hero-photo-wrap:before {
+  content:"";
+  position:absolute;
+  inset:18px -18px -18px 18px;
+  border:1px solid var(--rose);
+  z-index:0;
 }
 
-.hero-image-wrap { position: relative; }
-
-.hero-image-wrap:after {
-  content: "";
-  position: absolute;
-  top: 20px;
-  left: 20px;
-  right: -18px;
-  bottom: -18px;
-  border: 1px solid var(--accent);
-  z-index: -1;
+.hero-photo {
+  position:relative;
+  z-index:1;
+  width:100%;
+  height:490px;
+  object-fit:cover;
+  object-position:center top;
+  box-shadow:var(--shadow);
 }
 
-/* INTRO STRIP */
-
-.intro-strip {
-  background: var(--soft);
-  padding: 30px 0;
-  text-align: center;
+.hero-caption {
+  position:absolute;
+  z-index:2;
+  bottom:18px;
+  left:-25px;
+  background:var(--paper);
+  color:var(--ink);
+  padding:11px 17px;
+  box-shadow:var(--shadow);
+  font-family:"Playfair Display",serif;
 }
 
-.intro-strip p {
-  font-family: "Playfair Display", serif;
-  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
-  font-style: italic;
+/* About */
+
+.about-section {
+  background:var(--paper);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
 }
-
-/* ABOUT */
-
-section { padding: 100px 0; }
 
 .about-grid {
-  display: grid;
-  grid-template-columns: .8fr 1.2fr;
-  gap: 90px;
+  display:grid;
+  grid-template-columns:.9fr 1.1fr;
+  gap:65px;
 }
 
-.about-title {
-  font-family: "Playfair Display", serif;
-  font-size: clamp(2.5rem, 4vw, 4rem);
-  line-height: 1.15;
-  font-weight: 400;
-  margin-top: 16px;
+.about-heading {
+  font-size:clamp(2.2rem,4vw,3.3rem);
+  margin-top:14px;
 }
 
-.about-copy {
-  color: var(--muted);
-  font-size: .95rem;
-}
-
-.about-copy p + p { margin-top: 18px; }
+.about-copy {color:var(--muted)}
+.about-copy p+p {margin-top:17px}
 
 .facts {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-  margin-top: 30px;
-  padding-top: 25px;
-  border-top: 1px solid var(--line);
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin-top:27px;
+  padding-top:23px;
+  border-top:1px solid var(--line);
 }
 
 .fact strong {
-  display: block;
-  color: var(--ink);
-  font-family: "Playfair Display", serif;
-  font-size: 1.15rem;
+  display:block;
+  color:var(--ink);
+  font-family:"Playfair Display",serif;
+  font-size:1.05rem;
 }
 
 .fact span {
-  color: var(--muted);
-  font-size: .76rem;
+  color:var(--muted);
+  font-size:.75rem;
 }
 
-/* WORK */
-
-.work-section {
-  background: var(--paper);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+.skills-heading {
+  font-family:"Playfair Display",serif;
+  font-size:1.5rem;
+  margin:35px 0 15px;
 }
 
-.section-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  gap: 25px;
-  margin-bottom: 50px;
+.skills {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
 }
 
-.section-title {
-  font-family: "Playfair Display", serif;
-  font-weight: 400;
-  font-size: clamp(2.8rem, 5vw, 4.5rem);
-  line-height: 1.1;
-  margin-top: 12px;
+.skill {
+  padding:7px 13px;
+  border:1px solid var(--line);
+  border-radius:30px;
+  color:var(--muted);
+  font-size:.75rem;
 }
 
-.section-note {
-  max-width: 320px;
-  color: var(--muted);
-  font-size: .85rem;
+/* Portfolio */
+
+.portfolio-section {background:var(--bg)}
+
+.filter-row {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-bottom:32px;
 }
 
-.project {
-  padding: 45px 0;
-  border-top: 1px solid var(--line);
+.filter-button {
+  border:1px solid var(--line);
+  background:transparent;
+  color:var(--muted);
+  padding:8px 16px;
+  border-radius:30px;
+  cursor:pointer;
+  font-size:.76rem;
 }
 
-.project-layout {
-  display: grid;
-  grid-template-columns: 1.15fr .85fr;
-  gap: 55px;
-  align-items: center;
+.filter-button:hover,
+.filter-button.active {
+  background:var(--ink);
+  color:var(--bg);
+  border-color:var(--ink);
 }
 
-.project:nth-of-type(even) .project-layout {
-  grid-template-columns: .85fr 1.15fr;
+.project-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:27px;
 }
 
-.project:nth-of-type(even) .project-visual { order: 2; }
-
-.project-visual {
-  background: var(--bg);
-  overflow: hidden;
+.project-card {
+  background:var(--card);
+  border:1px solid var(--line);
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  transition:transform .2s;
 }
 
-.project-visual img {
-  width: 100%;
-  height: 380px;
-  object-fit: cover;
+.project-card:hover {transform:translateY(-4px)}
+.project-card.hidden {display:none}
+
+.project-image {
+  width:100%;
+  height:275px;
+  object-fit:cover;
+  background:var(--blush);
 }
 
-.project-visual img.contain {
-  object-fit: contain;
-  padding: 18px;
+.project-image.contain {
+  object-fit:contain;
+  padding:14px;
+  background:var(--paper);
 }
 
-.project-visual img.tall {
-  height: 460px;
-  object-fit: contain;
-  background: #f1e8e1;
+.project-content {padding:24px 25px 27px}
+
+.project-type {
+  color:var(--rose);
+  font-size:.68rem;
+  font-weight:700;
+  letter-spacing:.13em;
+  text-transform:uppercase;
 }
 
-.project-number {
-  font-family: "Playfair Display", serif;
-  color: var(--accent);
-  font-size: 1rem;
+.project-content h3 {
+  font-size:1.65rem;
+  margin:8px 0 12px;
 }
 
-.project-info h3 {
-  font-family: "Playfair Display", serif;
-  font-weight: 400;
-  font-size: clamp(2rem, 3.5vw, 3rem);
-  line-height: 1.15;
-  margin: 12px 0 18px;
-}
-
-.project-info p {
-  color: var(--muted);
-  font-size: .9rem;
-}
-
-.project-label {
-  text-transform: uppercase;
-  letter-spacing: .15em;
-  color: var(--accent);
-  font-size: .68rem;
-  font-weight: 700;
+.project-content p {
+  color:var(--muted);
+  font-size:.86rem;
 }
 
 .project-meta {
-  border-top: 1px solid var(--line);
-  margin-top: 24px;
-  padding-top: 18px;
-  font-size: .76rem;
-  color: var(--muted);
+  margin-top:17px;
+  padding-top:14px;
+  border-top:1px solid var(--line);
+  color:var(--muted);
+  font-size:.76rem;
 }
 
-.gallery {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-top: 15px;
+.project-gallery {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:17px;
 }
 
-.gallery img {
-  width: 100%;
-  height: 155px;
-  object-fit: cover;
-  background: var(--bg);
+.project-gallery img {
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  border:1px solid var(--line);
+  background:var(--bg);
 }
 
-.gallery img.contain { object-fit: contain; padding: 5px; }
+/* Experience */
 
-/* EXPERIENCE */
+.experience-section {
+  background:var(--paper);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
 
 .experience-grid {
-  display: grid;
-  grid-template-columns: .8fr 1.2fr;
-  gap: 80px;
+  display:grid;
+  grid-template-columns:.8fr 1.2fr;
+  gap:65px;
 }
 
 .experience-heading {
-  font-family: "Playfair Display", serif;
-  font-size: clamp(2.5rem, 4vw, 3.8rem);
-  font-weight: 400;
-  line-height: 1.1;
-  margin-top: 15px;
+  font-size:clamp(2.3rem,4vw,3.3rem);
+  margin-top:13px;
 }
 
 .job {
-  border-top: 1px solid var(--line);
-  padding: 25px 0;
+  border-top:1px solid var(--line);
+  padding:24px 0;
+}
+
+.job-date {
+  color:var(--rose);
+  font-size:.75rem;
+  font-weight:700;
 }
 
 .job h3 {
-  font-family: "Playfair Display", serif;
-  font-size: 1.7rem;
-  font-weight: 400;
+  font-size:1.65rem;
+  margin:7px 0;
 }
 
-.job .date {
-  color: var(--accent);
-  font-size: .75rem;
-  font-weight: 700;
+.job-company {
+  color:var(--muted);
+  font-size:.84rem;
 }
 
 .job p {
-  color: var(--muted);
-  font-size: .88rem;
-  margin-top: 10px;
+  color:var(--muted);
+  font-size:.86rem;
+  margin-top:12px;
 }
 
-/* EDUCATION */
+/* Education */
 
-.education-section {
-  background: var(--soft);
+.education-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:35px;
 }
 
-.education-layout {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 70px;
+.education-card {
+  padding:27px;
+  border:1px solid var(--line);
+  background:var(--paper);
 }
 
-.education-layout h3 {
-  font-family: "Playfair Display", serif;
-  font-size: 1.7rem;
-  font-weight: 400;
-  margin: 12px 0;
+.education-card h3 {
+  font-size:1.5rem;
+  margin:10px 0;
 }
 
-.education-layout p {
-  color: var(--muted);
-  font-size: .88rem;
+.education-card p {
+  color:var(--muted);
+  font-size:.85rem;
 }
 
-.education-list {
-  border-top: 1px solid rgba(53,42,37,.2);
-  margin-top: 20px;
+.certifications {
+  margin-top:35px;
+  padding-top:25px;
+  border-top:1px solid var(--line);
 }
 
-.education-list div {
-  padding: 13px 0;
-  border-bottom: 1px solid rgba(53,42,37,.2);
-  font-size: .83rem;
+.certifications h3 {
+  font-family:"Playfair Display",serif;
+  font-size:1.45rem;
+  margin-bottom:15px;
 }
 
-/* CONTACT */
+.certification-list {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.certification-item {
+  border:1px solid var(--line);
+  padding:15px;
+  font-size:.84rem;
+  background:var(--paper);
+}
+
+.certification-item span {
+  display:block;
+  color:var(--muted);
+  font-size:.75rem;
+  margin-top:4px;
+}
+
+/* Contact */
 
 .contact-section {
-  text-align: center;
-  padding: 115px 0;
+  background:var(--blush);
+  text-align:center;
+  padding:95px 0;
 }
 
+.contact-section .eyebrow {color:var(--ink)}
+
 .contact-section h2 {
-  font-family: "Playfair Display", serif;
-  font-size: clamp(3rem, 7vw, 5.8rem);
-  font-weight: 400;
-  margin: 20px 0;
+  font-size:clamp(2.8rem,6vw,4.7rem);
+  margin:15px 0;
 }
 
 .contact-section p {
-  max-width: 480px;
-  margin: auto;
-  color: var(--muted);
-  font-size: .9rem;
+  color:var(--muted);
+  max-width:530px;
+  margin:0 auto 25px;
+  font-size:.9rem;
 }
 
-.contact-button {
-  display: inline-block;
-  margin-top: 28px;
-  padding: 13px 26px;
-  background: var(--ink);
-  color: white;
-  font-size: .76rem;
-  letter-spacing: .1em;
-  text-transform: uppercase;
+.contact-links {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+.contact-links .button {
+  background:var(--ink);
+  color:var(--bg);
+  border-color:var(--ink);
+}
+
+.contact-links .button.outline {
+  background:transparent;
+  color:var(--ink);
+  border-color:var(--ink);
 }
 
 footer {
-  border-top: 1px solid var(--line);
-  padding: 25px 0;
-  color: var(--muted);
-  font-size: .73rem;
+  padding:23px 0;
+  color:var(--muted);
+  font-size:.74rem;
 }
 
 .footer-inner {
-  display: flex;
-  justify-content: space-between;
-  gap: 15px;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
 }
 
-/* MOBILE */
+/* Mobile */
 
-@media(max-width: 800px) {
-  .hero-grid, .about-grid, .project-layout,
-  .project:nth-of-type(even) .project-layout,
-  .experience-grid, .education-layout {
-    grid-template-columns: 1fr;
-    gap: 35px;
+@media(max-width:800px) {
+  .hero-grid,
+  .about-grid,
+  .experience-grid {
+    grid-template-columns:1fr;
+    gap:40px;
   }
 
-  .hero { padding: 65px 0 85px; }
-  .hero-image { height: 440px; }
-  .project:nth-of-type(even) .project-visual { order: 0; }
-  .project-visual img { height: 300px; }
-  .section-top { display: block; }
-  .section-note { margin-top: 18px; }
-  section { padding: 70px 0; }
+  .hero {padding:65px 0 80px}
+
+  .hero-photo-wrap {
+    margin:0 auto;
+    width:85%;
+  }
+
+  .hero-photo {height:430px}
+  .project-grid {grid-template-columns:1fr}
+  section {padding:70px 0}
 }
 
-@media(max-width: 550px) {
-  nav { flex-wrap: wrap; padding: 15px 0; }
+@media(max-width:600px) {
+  nav {
+    flex-wrap:wrap;
+    padding:14px 0;
+  }
+
   .nav-links {
-    width: 100%;
-    justify-content: space-between;
-    gap: 8px;
-    margin-top: 12px;
+    order:3;
+    width:100%;
+    justify-content:space-between;
+    gap:8px;
   }
-  .nav-links a { font-size: .68rem; }
-  .hero h1 { font-size: 4rem; }
-  .hero-image { height: 370px; }
-  .facts { gap: 14px; }
-  .gallery img { height: 125px; }
-  .footer-inner { display: block; }
+
+  .nav-links a {font-size:.68rem}
+  .hero h1 {font-size:3.8rem}
+  .hero-photo {height:370px}
+
+  .education-grid,
+  .certification-list {
+    grid-template-columns:1fr;
+  }
+
+  .project-image {height:230px}
+  .footer-inner {display:block}
 }
 </style>
 </head>
@@ -486,13 +606,16 @@ footer {
   <div class="container">
     <nav>
       <a href="#home" class="logo">Adrianna Land.</a>
+
       <ul class="nav-links">
         <li><a href="#about">About</a></li>
-        <li><a href="#work">Work</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#education">Education</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
+
+      <button class="theme-toggle" id="themeToggle" type="button">☾ Dark</button>
     </nav>
   </div>
 </header>
@@ -500,270 +623,405 @@ footer {
 <main>
 
 <!-- HERO -->
+
 <section class="hero" id="home">
   <div class="container hero-grid">
+
     <div>
-      <p class="eyebrow">Marketing · Entrepreneurship · Creativity</p>
-      <h1>Ideas with<br><em>intention.</em></h1>
+      <p class="eyebrow">Marketing · Creativity · Strategy</p>
+
+      <h1>Adrianna<br><span>Land.</span></h1>
+
       <p class="hero-description">
-        I'm Adrianna Land, a Baylor University student passionate about
-        marketing, creative strategy, brand storytelling, and experiences
-        that bring people together.
+        Marketing and Entrepreneurship & Corporate Innovation student
+        at Baylor University with a passion for creative strategy,
+        social media, brand development, and meaningful experiences.
       </p>
-      <div class="hero-links">
-        <a class="text-link" href="#work">Explore my work ↗</a>
-        <a class="text-link" href="resume.pdf" target="_blank">View resume ↗</a>
+
+      <div class="button-row">
+        <a href="#portfolio" class="button">Explore My Work</a>
+        <a href="resume.pdf" target="_blank" rel="noopener" class="button secondary">View Resume ↗</a>
       </div>
     </div>
-    <div class="hero-image-wrap">
-      <img src="adrianna.jpg" alt="Adrianna Land" class="hero-image">
+
+    <div class="hero-photo-wrap">
+      <img src="adrianna.jpg" alt="Adrianna Land portrait" class="hero-photo">
+      <div class="hero-caption">Baylor University · Class of 2028</div>
     </div>
+
   </div>
 </section>
-
-<div class="intro-strip">
-  <p>Creative perspective. Strategic mindset. A love for bringing ideas to life.</p>
-</div>
 
 <!-- ABOUT -->
-<section id="about">
+
+<section class="about-section" id="about">
   <div class="container about-grid">
+
     <div>
       <p class="eyebrow">A little about me</p>
-      <h2 class="about-title">Business-minded. Creative by nature.</h2>
+      <h2 class="about-heading">Creative thinking.<br>Strategic perspective.</h2>
     </div>
+
     <div class="about-copy">
       <p>
-        Originally from Austin, Texas, I'm currently studying at Baylor
-        University's Hankamer School of Business. I enjoy exploring how
-        brands connect with people through thoughtful marketing, social
-        media, and memorable experiences.
+        I'm a student at Baylor University's Hankamer School of Business,
+        pursuing Marketing and Entrepreneurship & Corporate Innovation.
+        Originally from Austin, Texas, I'm drawn to the intersection of
+        creativity and business, especially how brands connect with people
+        through storytelling, strong visuals, and memorable experiences.
       </p>
+
       <p>
-        From leadership and creative projects to business coursework,
-        I'm always looking for opportunities to learn, collaborate,
-        and turn ideas into something meaningful.
+        I'm particularly interested in brand development, social media,
+        events, and the strategy behind building meaningful customer
+        experiences. I enjoy bringing ideas to life, collaborating with
+        others, and finding creative ways to communicate.
       </p>
+
       <div class="facts">
-        <div class="fact"><strong>Baylor University</strong><span>Hankamer School of Business</span></div>
-        <div class="fact"><strong>May 2028</strong><span>Expected graduation</span></div>
-        <div class="fact"><strong>Marketing</strong><span>Major</span></div>
-        <div class="fact"><strong>Entrepreneurship & ECI</strong><span>Second major</span></div>
+        <div class="fact">
+          <strong>Baylor University</strong>
+          <span>Hankamer School of Business</span>
+        </div>
+
+        <div class="fact">
+          <strong>Austin, Texas</strong>
+          <span>Hometown</span>
+        </div>
+
+        <div class="fact">
+          <strong>May 2028</strong>
+          <span>Expected Graduation</span>
+        </div>
+
+        <div class="fact">
+          <strong>Two Majors</strong>
+          <span>Marketing and Entrepreneurship & Corporate Innovation</span>
+        </div>
+      </div>
+
+      <h3 class="skills-heading">Skills & Tools</h3>
+
+      <div class="skills">
+        <span class="skill">Social Media</span>
+        <span class="skill">Canva</span>
+        <span class="skill">Microsoft Excel</span>
+        <span class="skill">Branding</span>
+        <span class="skill">Content Creation</span>
+        <span class="skill">Marketing Strategy</span>
+        <span class="skill">Communication</span>
+        <span class="skill">Leadership</span>
+        <span class="skill">CapCut</span>
+        <span class="skill">Microsoft Office</span>
       </div>
     </div>
+
   </div>
 </section>
 
-<!-- WORK -->
-<section class="work-section" id="work">
+<!-- PORTFOLIO -->
+
+<section class="portfolio-section" id="portfolio">
   <div class="container">
-    <div class="section-top">
-      <div>
-        <p class="eyebrow">A selection of my work</p>
-        <h2 class="section-title">Selected Projects</h2>
-      </div>
-      <p class="section-note">
-        A look at the ideas, research, creative work, and experiences
-        shaping my interest in marketing and business.
-      </p>
+
+    <p class="eyebrow">Selected work</p>
+    <h2 class="section-title">My Portfolio</h2>
+
+    <p class="section-intro">
+      A look at the projects, ideas, and experiences that have shaped
+      my interests in marketing, business, and creative strategy.
+    </p>
+
+    <div class="filter-row" aria-label="Filter portfolio projects">
+      <button class="filter-button active" data-filter="all" aria-pressed="true">All Work</button>
+      <button class="filter-button" data-filter="academic" aria-pressed="false">Academic</button>
+      <button class="filter-button" data-filter="professional" aria-pressed="false">Professional</button>
+      <button class="filter-button" data-filter="creative" aria-pressed="false">Creative</button>
     </div>
 
-    <!-- PROJECT 01 -->
-    <article class="project">
-      <div class="project-layout">
-        <div class="project-visual">
-          <img src="adrianna-portfolio-images/alpha-phi-social.jpg"
-               class="tall" alt="Alpha Phi Bid Day countdown social media story">
-          <div class="gallery">
-            <img src="adrianna-portfolio-images/alpha-phi-recruitment.jpg"
-                 alt="Alpha Phi recruitment group photo">
-          </div>
-        </div>
-        <div class="project-info">
-          <span class="project-number">01 / Leadership & Creative</span>
+    <div class="project-grid">
+
+      <!-- ALPHA PHI -->
+
+      <article class="project-card" data-category="professional creative">
+
+        <img
+          src="alpha-phi-formal-group.jpg"
+          alt="Alpha Phi group portrait"
+          class="project-image">
+
+        <div class="project-content">
+
+          <span class="project-type">Leadership · Recruitment · Social Media</span>
+
           <h3>Alpha Phi at Baylor</h3>
-          <span class="project-label">Recruitment · Social Media · Chapter Leadership</span>
-          <p style="margin-top:20px">
-            My involvement in Alpha Phi has given me the opportunity to
-            combine creativity, communication, and leadership. As Director
-            of Primary Recruitment, I contributed to recruitment planning,
-            chapter preparation, creative materials, and the overall
-            recruitment experience.
-          </p>
-          <p style="margin-top:15px">
-            I'm also stepping into the Director of Social Media role in
-            January 2027, where I'll lead the chapter's social media presence
-            and content.
-          </p>
-          <div class="project-meta">
-            Director of Primary Recruitment · 2026–Present<br>
-            Incoming Director of Social Media · January 2027
-          </div>
-        </div>
-      </div>
-    </article>
 
-    <!-- PROJECT 02 -->
-    <article class="project">
-      <div class="project-layout">
-        <div class="project-visual">
-          <img src="adrianna-portfolio-images/olipop-after.png"
-               class="contain" alt="Olipop Cherry Cola redesigned packaging concept">
-          <div class="gallery">
-            <img src="adrianna-portfolio-images/olipop-ab-test.png"
-                 class="contain" alt="Olipop and Poppi A/B testing results">
+          <p>
+            Through Alpha Phi, I've contributed to chapter leadership,
+            recruitment planning, creative materials, member preparation,
+            and chapter communication.
+          </p>
+
+          <div class="project-gallery">
+            <img
+              src="alpha-phi-recruitment-group.jpg"
+              alt="Alpha Phi recruitment group">
+
+            <img
+              src="alpha-phi-bid-day-story.png"
+              alt="Alpha Phi 50 Days Until Bid Day social media story">
           </div>
+
+          <div class="project-meta">
+            <strong>Director of Primary Recruitment</strong> · 2026–Present
+
+            <p>
+              Recruitment planning, Panhellenic Preview, member preparation,
+              recruitment materials, event concepts, and chapter communication.
+            </p>
+
+            <br>
+
+            <strong>Incoming Director of Social Media</strong> · January 2027
+
+            <p>
+              Chapter social media, content creation, digital presence,
+              and brand communication.
+            </p>
+          </div>
+
         </div>
-        <div class="project-info">
-          <span class="project-number">02 / Consumer Research</span>
+      </article>
+
+      <!-- OLIPOP -->
+
+      <article class="project-card" data-category="academic creative">
+
+        <img
+          src="olipop-redesign.jpg"
+          alt="Olipop Cherry Cola packaging redesign"
+          class="project-image contain">
+
+        <div class="project-content">
+
+          <span class="project-type">Consumer Research · Packaging</span>
+
           <h3>Olipop vs. Poppi</h3>
-          <span class="project-label">Packaging · Consumer Behavior · A/B Testing</span>
-          <p style="margin-top:20px">
-            This consumer research project explored how packaging design
-            could influence brand preference. I developed a redesigned
-            Olipop Cherry Cola concept with a more prominent brand name,
-            updated cherry imagery, and clearer visual messaging.
-          </p>
-          <p style="margin-top:15px">
-            The A/B test included 153 participants. The redesigned group
-            showed a higher percentage choosing Olipop, but the difference
-            was not statistically significant (p = 0.4494).
-          </p>
-          <div class="project-meta">
-            153 participants · Original design: 71 · Redesign: 82<br>
-            Key takeaway: Further testing is needed to evaluate the impact.
-          </div>
-        </div>
-      </div>
-    </article>
 
-    <!-- PROJECT 03 -->
-    <article class="project">
-      <div class="project-layout">
-        <div class="project-visual">
-          <img src="adrianna-portfolio-images/wellness-haus/wellness-haus-01.png"
-               class="contain" alt="The Wellness Haus Excel business workbook">
-          <div class="gallery">
-            <img src="adrianna-portfolio-images/wellness-haus/wellness-haus-02.png"
-                 alt="Wellness Haus financial workbook">
-            <img src="adrianna-portfolio-images/wellness-haus/wellness-haus-03.png"
-                 alt="Wellness Haus business analysis workbook">
+          <p>
+            Explored how packaging design could influence consumer preference.
+            I developed a redesigned Olipop Cherry Cola concept with clearer
+            brand visibility, updated cherry imagery, and a simplified layout.
+          </p>
+
+          <div class="project-meta">
+            <strong>A/B Test Results</strong>
+
+            <p>
+              153 participants · Original design: 71 · Redesign: 82
+            </p>
+
+            <p>
+              54.93% of participants in the original group chose Olipop,
+              compared with 60.98% in the redesign group.
+            </p>
+
+            <p>
+              The result was not statistically significant (p = 0.4494),
+              indicating that further testing would be useful.
+            </p>
           </div>
+
         </div>
-        <div class="project-info">
-          <span class="project-number">03 / Entrepreneurship</span>
+      </article>
+
+      <!-- WELLNESS HAUS -->
+
+      <article class="project-card" data-category="academic">
+
+        <img
+          src="wellness-studio.png"
+          alt="Warm minimalist wellness studio concept"
+          class="project-image">
+
+        <div class="project-content">
+
+          <span class="project-type">Entrepreneurship · Business Planning</span>
+
           <h3>The Wellness Haus</h3>
-          <span class="project-label">Business Planning · Financial Analysis · Excel</span>
-          <p style="margin-top:20px">
-            The Wellness Haus is a wellness business concept developed
-            for my BUS 1350 capstone project. The concept combines fitness,
-            recovery, and wellness through memberships, classes, sauna
-            rentals, personal training, merchandise, and nutrition coaching.
-          </p>
-          <p style="margin-top:15px">
-            I developed business planning and financial analysis using
-            Excel to explore the concept's operations and financial
-            feasibility.
-          </p>
-          <div class="project-meta">
-            Business model development · Financial projections ·
-            Excel analysis · Budgeting · Customer data
-          </div>
-        </div>
-      </div>
-    </article>
 
-    <!-- PROJECT 04 -->
-    <article class="project">
-      <div class="project-layout">
-        <div class="project-visual">
-          <img src="adrianna-portfolio-images/coil-flags.png"
-               class="contain" alt="United States and Chile flags">
-        </div>
-        <div class="project-info">
-          <span class="project-number">04 / International Collaboration</span>
-          <h3>International COIL Project</h3>
-          <span class="project-label">Cross-Cultural Communication · Global Business</span>
-          <p style="margin-top:20px">
-            Through a Collaborative Online International Learning experience,
-            I connected with students in Chile through virtual meetings
-            and presentations. Together, we explored cultural differences
-            and how communication styles and business practices vary
-            across countries.
+          <p>
+            Developed a wellness business concept in Waco, Texas, featuring
+            memberships, drop-in classes, sauna rentals, personal training,
+            merchandise, and nutrition coaching. The project included
+            business planning, financial projections, customer analysis,
+            and Excel-based data work.
           </p>
+
           <div class="project-meta">
-            International collaboration · Cultural research ·
-            Business communication · Presentations
+            Business development · Financial forecasting · Excel analysis ·
+            Customer analysis · Data visualization
           </div>
+
         </div>
-      </div>
-    </article>
+      </article>
+
+      <!-- COIL -->
+
+      <article class="project-card" data-category="academic">
+
+        <img
+          src="coil-flags.png"
+          alt="United States and Chile flags representing international collaboration"
+          class="project-image contain">
+
+        <div class="project-content">
+
+          <span class="project-type">International Collaboration</span>
+
+          <h3>International COIL Project</h3>
+
+          <p>
+            Collaborated virtually with students in Chile through Zoom to
+            exchange perspectives on cultural norms and business communication.
+            Researched hierarchy, collectivism, communication styles,
+            formality, and relationship-building.
+          </p>
+
+          <div class="project-meta">
+            Cross-cultural communication · Research · Collaboration · Presentation
+          </div>
+
+        </div>
+      </article>
+
+    </div>
   </div>
 </section>
 
 <!-- EXPERIENCE -->
-<section id="experience">
+
+<section class="experience-section" id="experience">
   <div class="container experience-grid">
+
     <div>
-      <p class="eyebrow">Professional background</p>
-      <h2 class="experience-heading">Experience that builds perspective.</h2>
+      <p class="eyebrow">Beyond the classroom</p>
+      <h2 class="experience-heading">Professional Experience</h2>
+
+      <p class="section-intro" style="margin-top:18px">
+        Building practical experience through customer engagement,
+        sales, and day-to-day business operations.
+      </p>
     </div>
+
     <div>
       <article class="job">
-        <span class="date">AUGUST 2025 — PRESENT</span>
-        <h3>Sales Associate</h3>
-        <p><strong>HOTWORX · Waco, Texas</strong></p>
+
+        <span class="job-date">AUGUST 2025 — PRESENT</span>
+
+        <h3>HOTWORX</h3>
+
+        <span class="job-company">Sales Associate · Waco, Texas</span>
+
         <p>
-          Support daily studio operations and member experiences in a
-          fitness and wellness environment. Assist with customer service,
-          membership inquiries, sales, and maintaining a welcoming studio.
+          Support members and prospective customers, communicate membership
+          options, assist with daily studio operations, and contribute to
+          a welcoming customer experience.
         </p>
+
       </article>
     </div>
+
   </div>
 </section>
 
 <!-- EDUCATION -->
-<section class="education-section" id="education">
-  <div class="container education-layout">
-    <div>
-      <p class="eyebrow">Academic background</p>
-      <h2 class="section-title">Education</h2>
-      <h3>Baylor University</h3>
-      <p>Hankamer School of Business · Waco, Texas</p>
-      <p>Expected Graduation: May 2028</p>
-      <div class="education-list">
-        <div>Marketing</div>
-        <div>Entrepreneurship & Corporate Innovation</div>
+
+<section id="education">
+  <div class="container">
+
+    <p class="eyebrow">Education</p>
+    <h2 class="section-title">Academic Background</h2>
+
+    <div class="education-grid">
+
+      <div class="education-card">
+        <p class="eyebrow">University</p>
+        <h3>Baylor University</h3>
+        <p>Hankamer School of Business</p>
+        <p>Waco, Texas</p>
+        <p>Expected Graduation: May 2028</p>
       </div>
+
+      <div class="education-card">
+        <p class="eyebrow">Areas of Study</p>
+        <h3>Marketing & Entrepreneurship</h3>
+        <p>Marketing</p>
+        <p>Entrepreneurship & Corporate Innovation</p>
+      </div>
+
     </div>
-    <div>
-      <p class="eyebrow">Professional development</p>
+
+    <div class="certifications">
+
       <h3>Certifications</h3>
-      <div class="education-list">
-        <div>
-          <strong>Microsoft Office Specialist</strong><br>
-          Excel Associate — Microsoft 365 Apps
+
+      <div class="certification-list">
+
+        <div class="certification-item">
+          <strong>Microsoft Office Specialist</strong>
+          <span>Excel Associate — Microsoft 365 Apps</span>
         </div>
-        <div>
-          <strong>HubSpot Academy</strong><br>
-          Social Media Marketing Certification
+
+        <div class="certification-item">
+          <strong>HubSpot Academy</strong>
+          <span>Social Media Marketing Certification</span>
         </div>
+
       </div>
     </div>
+
   </div>
 </section>
 
 <!-- CONTACT -->
+
 <section class="contact-section" id="contact">
   <div class="container">
-    <p class="eyebrow">The next opportunity</p>
-    <h2>Let's connect.</h2>
+
+    <p class="eyebrow">Let's connect</p>
+
+    <h2>Let's create something meaningful.</h2>
+
     <p>
-      I'm always excited to meet new people, explore creative opportunities,
-      and continue learning about the world of marketing and business.
+      I'm always interested in connecting with people, exploring new
+      opportunities, and learning about exciting projects in marketing
+      and business.
     </p>
-    <a href="resume.pdf" target="_blank" class="contact-button">View My Resume ↗</a>
+
+    <div class="contact-links">
+
+      <a class="button" href="mailto:adrianna.land06@gmail.com">
+        Email Me ↗
+      </a>
+
+      <a
+        class="button outline"
+        href="https://www.linkedin.com/in/adriannaland"
+        target="_blank"
+        rel="noopener">
+        LinkedIn ↗
+      </a>
+
+      <a
+        class="button outline"
+        href="resume.pdf"
+        target="_blank"
+        rel="noopener">
+        Resume ↗
+      </a>
+
+    </div>
   </div>
 </section>
 
@@ -772,10 +1030,78 @@ footer {
 <footer>
   <div class="container footer-inner">
     <span>© 2026 Adrianna Land</span>
-    <span>Marketing · Creativity · Strategy</span>
+    <span>Designed with intention.</span>
   </div>
 </footer>
 
+<script>
+/* Portfolio filters */
+
+const filterButtons = document.querySelectorAll(".filter-button");
+const projectCards = document.querySelectorAll(".project-card");
+
+filterButtons.forEach(button => {
+  button.addEventListener("click", () => {
+
+    const selected = button.dataset.filter;
+
+    filterButtons.forEach(item => {
+      item.classList.remove("active");
+      item.setAttribute("aria-pressed", "false");
+    });
+
+    button.classList.add("active");
+    button.setAttribute("aria-pressed", "true");
+
+    projectCards.forEach(card => {
+      const categories = card.dataset.category.split(" ");
+      const visible = selected === "all" || categories.includes(selected);
+      card.classList.toggle("hidden", !visible);
+    });
+
+  });
+});
+
+/* Dark mode with saved preference */
+
+const themeToggle = document.getElementById("themeToggle");
+const savedTheme = localStorage.getItem("portfolio-theme");
+
+if (savedTheme === "dark") {
+  document.documentElement.setAttribute("data-theme", "dark");
+}
+
+function updateThemeButton() {
+  const dark =
+    document.documentElement.getAttribute("data-theme") === "dark";
+
+  themeToggle.textContent = dark ? "☀ Light" : "☾ Dark";
+
+  themeToggle.setAttribute(
+    "aria-label",
+    dark ? "Switch to light mode" : "Switch to dark mode"
+  );
+}
+
+updateThemeButton();
+
+themeToggle.addEventListener("click", () => {
+
+  const dark =
+    document.documentElement.getAttribute("data-theme") === "dark";
+
+  if (dark) {
+    document.documentElement.removeAttribute("data-theme");
+    localStorage.setItem("portfolio-theme", "light");
+  } else {
+    document.documentElement.setAttribute("data-theme", "dark");
+    localStorage.setItem("portfolio-theme", "dark");
+  }
+
+  updateThemeButton();
+
+});
+</script>
+
 </body>
 </html>
-
