@@ -5,13 +5,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Adrianna Land | Marketing Portfolio</title>
-<meta name="description" content="Adrianna Land's professional marketing, entrepreneurship, and creative portfolio.">
+<meta name="description" content="Adrianna Land's professional marketing and entrepreneurship portfolio.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
+  color-scheme: light;
   --cream: #faf7f2;
   --white: #fffefa;
   --blush: #ead8d2;
@@ -19,40 +21,73 @@
   --brown: #51423d;
   --muted: #82756f;
   --line: #e9e1d9;
+  --nav-bg: rgba(250,247,242,.96);
+  --hero-start: #faf7f2;
+  --hero-end: #f0e4df;
+  --soft-bg: #eee3de;
+  --shadow: rgba(81,66,61,.08);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --cream: #211d1b;
+  --white: #2b2522;
+  --blush: #493a36;
+  --rose: #d0a49b;
+  --brown: #f3eae4;
+  --muted: #c1b3aa;
+  --line: #493d38;
+  --nav-bg: rgba(33,29,27,.96);
+  --hero-start: #211d1b;
+  --hero-end: #382c29;
+  --soft-bg: #352b28;
+  --shadow: rgba(0,0,0,.22);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 
 body {
   background: var(--cream);
   color: var(--brown);
   font-family: 'DM Sans', sans-serif;
   line-height: 1.7;
+  transition: background .25s, color .25s;
 }
+
+a { color: inherit; }
 
 nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 22px 8%;
-  background: rgba(250,247,242,.95);
+  gap: 20px;
+  padding: 18px 8%;
+  background: var(--nav-bg);
   position: sticky;
   top: 0;
   z-index: 10;
   border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(12px);
 }
 
 .logo {
   font-family: 'Playfair Display', serif;
   font-size: 24px;
   font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
 }
 
 .nav-links {
   display: flex;
-  gap: 27px;
+  gap: 23px;
   list-style: none;
 }
 
@@ -64,13 +99,23 @@ nav {
 
 .nav-links a:hover { color: var(--rose); }
 
+.theme-toggle, .menu-toggle {
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--brown);
+  border-radius: 30px;
+  padding: 9px 14px;
+  font: 600 12px 'DM Sans', sans-serif;
+  cursor: pointer;
+}
+
+.theme-toggle:hover, .menu-toggle:hover {
+  border-color: var(--rose);
+}
+
 .menu-toggle {
   display: none;
-  background: none;
-  border: 0;
-  font-size: 25px;
-  color: var(--brown);
-  cursor: pointer;
+  font-size: 20px;
 }
 
 .hero {
@@ -78,7 +123,7 @@ nav {
   padding: 110px 10%;
   display: flex;
   align-items: center;
-  background: linear-gradient(120deg, #faf7f2, #f0e4df);
+  background: linear-gradient(120deg,var(--hero-start),var(--hero-end));
 }
 
 .hero-content { max-width: 750px; }
@@ -97,12 +142,14 @@ h1, h2, h3 {
 }
 
 h1 {
-  font-size: clamp(55px, 8vw, 88px);
+  color: var(--brown);
+  font-size: clamp(55px,8vw,88px);
   line-height: 1.08;
   margin: 22px 0;
 }
 
-h1 span { color: var(--rose); }
+/* Both parts of the name use the same color. */
+h1 span { color: inherit; }
 
 .hero p {
   max-width: 560px;
@@ -115,17 +162,18 @@ h1 span { color: var(--rose); }
   display: inline-block;
   padding: 13px 25px;
   background: var(--brown);
-  color: white;
+  color: var(--cream);
   text-decoration: none;
   font-size: 12px;
   letter-spacing: 1px;
-  transition: .3s;
   border: 1px solid var(--brown);
+  transition: .3s;
 }
 
 .button:hover {
   background: var(--rose);
   border-color: var(--rose);
+  color: #211d1b;
   transform: translateY(-3px);
 }
 
@@ -133,6 +181,11 @@ h1 span { color: var(--rose); }
   background: transparent;
   color: var(--brown);
   margin-left: 10px;
+}
+
+.button.secondary:hover {
+  background: var(--brown);
+  color: var(--cream);
 }
 
 section { padding: 90px 10%; }
@@ -154,12 +207,20 @@ section { padding: 90px 10%; }
   display: grid;
   grid-template-columns: 1.2fr .8fr;
   gap: 55px;
-  align-items: start;
+  align-items: center;
 }
 
 .about-copy p {
   color: var(--muted);
   margin-bottom: 17px;
+}
+
+.profile-photo {
+  width: 100%;
+  max-width: 380px;
+  height: 450px;
+  object-fit: cover;
+  object-position: center 35%;
 }
 
 .info-card {
@@ -184,7 +245,7 @@ section { padding: 90px 10%; }
 }
 
 .skill {
-  background: #eee3de;
+  background: var(--soft-bg);
   padding: 8px 14px;
   font-size: 12px;
   color: var(--brown);
@@ -192,9 +253,9 @@ section { padding: 90px 10%; }
 
 .experience { background: var(--white); }
 
-.experience-grid {
+.experience-grid, .projects-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2,1fr);
   gap: 20px;
 }
 
@@ -207,7 +268,7 @@ section { padding: 90px 10%; }
 
 .experience-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 12px 30px rgba(81,66,61,.08);
+  box-shadow: 0 12px 30px var(--shadow);
 }
 
 .experience-card .number {
@@ -225,7 +286,6 @@ section { padding: 90px 10%; }
   font-size: 12px;
   color: var(--rose);
   margin-bottom: 14px;
-  font-weight: 600;
 }
 
 .experience-card p, .experience-card li {
@@ -238,32 +298,45 @@ section { padding: 90px 10%; }
   margin-top: 12px;
 }
 
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-}
-
 .project-card {
   background: var(--white);
-  padding: 35px;
+  padding: 32px;
   border: 1px solid var(--line);
+  transition: .3s;
 }
 
-.project-card h3 { font-size: 25px; margin: 12px 0; }
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px var(--shadow);
+}
 
-.project-card p { color: var(--muted); font-size: 14px; }
+.project-card h3 {
+  font-size: 25px;
+  margin: 12px 0;
+}
+
+.project-card p {
+  color: var(--muted);
+  font-size: 14px;
+}
 
 .project-tag {
   color: var(--rose);
   text-transform: uppercase;
   letter-spacing: 2px;
   font-size: 10px;
+  font-weight: 700;
 }
 
-.education {
-  background: #eee3de;
+.project-note {
+  display: block;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 12px;
+  font-style: italic;
 }
+
+.education { background: var(--soft-bg); }
 
 .education-box {
   background: var(--white);
@@ -278,25 +351,28 @@ section { padding: 90px 10%; }
   font-size: 14px;
 }
 
-.certifications {
-  margin-top: 25px;
-}
+.certifications { margin-top: 25px; }
 
 .certifications p { margin-top: 10px; }
 
 .contact {
   text-align: center;
   background: var(--brown);
-  color: var(--white);
+  color: var(--cream);
 }
 
-.contact h2 { font-size: 48px; margin: 12px 0; }
+.contact h2 {
+  font-size: 48px;
+  margin: 12px 0;
+}
 
 .contact p {
-  color: #e4d8d1;
-  max-width: 500px;
+  color: var(--muted);
+  max-width: 540px;
   margin: 0 auto 25px;
 }
+
+.contact .eyebrow { color: var(--rose); }
 
 .contact .button {
   background: var(--blush);
@@ -304,37 +380,82 @@ section { padding: 90px 10%; }
   border-color: var(--blush);
 }
 
+.contact .button:hover {
+  background: var(--rose);
+  border-color: var(--rose);
+}
+
+.contact-links {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+
+.contact-links a {
+  color: var(--cream);
+  font-size: 13px;
+  text-underline-offset: 4px;
+}
+
 footer {
   text-align: center;
   padding: 25px;
   color: var(--muted);
   font-size: 11px;
+  background: var(--cream);
 }
 
-@media(max-width: 700px) {
-  nav { padding: 18px 6%; }
-  .menu-toggle { display: block; }
+@media(max-width:800px) {
+  nav { padding: 16px 6%; }
+  .nav-right { gap: 10px; }
+  .nav-links { gap: 12px; }
+}
+
+@media(max-width:700px) {
+  nav { padding: 16px 6%; }
+  .menu-toggle { display: inline-block; }
+
   .nav-links {
     display: none;
     position: absolute;
     top: 65px;
     left: 0;
     width: 100%;
-    padding: 25px;
+    padding: 25px 7%;
     background: var(--cream);
     flex-direction: column;
     gap: 17px;
     border-bottom: 1px solid var(--line);
   }
+
   .nav-links.open { display: flex; }
+
   .hero { min-height: 550px; padding: 85px 7%; }
   section { padding: 65px 7%; }
+
   .about-grid, .experience-grid, .projects-grid {
     grid-template-columns: 1fr;
   }
+
+  .profile-photo {
+    max-width: 100%;
+    height: 420px;
+  }
+
   .section-heading h2 { font-size: 35px; }
   .contact h2 { font-size: 38px; }
   .button.secondary { margin: 12px 0 0; }
+  .logo { font-size: 20px; }
+  .theme-toggle { padding: 8px 10px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
 }
 </style>
 </head>
@@ -342,15 +463,26 @@ footer {
 <body>
 
 <nav>
-  <div class="logo">Adrianna Land.</div>
-  <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" onclick="toggleMenu()">☰</button>
-  <ul class="nav-links" id="navLinks">
-    <li><a href="#home" onclick="closeMenu()">Home</a></li>
-    <li><a href="#about" onclick="closeMenu()">About</a></li>
-    <li><a href="#experience" onclick="closeMenu()">Experience</a></li>
-    <li><a href="#projects" onclick="closeMenu()">Projects</a></li>
-    <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
-  </ul>
+  <a class="logo" href="#home">Adrianna Land.</a>
+
+  <div class="nav-right">
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" onclick="closeMenu()">Home</a></li>
+      <li><a href="#about" onclick="closeMenu()">About</a></li>
+      <li><a href="#experience" onclick="closeMenu()">Experience</a></li>
+      <li><a href="#projects" onclick="closeMenu()">Projects</a></li>
+      <li><a href="#education" onclick="closeMenu()">Education</a></li>
+      <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+    </ul>
+
+    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" type="button">
+      ☾ Dark
+    </button>
+
+    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle navigation" aria-expanded="false" type="button">
+      ☰
+    </button>
+  </div>
 </nav>
 
 <header class="hero" id="home">
@@ -363,7 +495,7 @@ footer {
       development, and building meaningful experiences.
     </p>
     <a class="button" href="#about">GET TO KNOW ME</a>
-    <a class="button secondary" href="#experience">EXPLORE MY WORK</a>
+    <a class="button secondary" href="#projects">EXPLORE MY WORK</a>
   </div>
 </header>
 
@@ -372,7 +504,12 @@ footer {
     <div class="eyebrow">A Little About Me</div>
     <h2>Creativity meets strategy.</h2>
   </div>
+
   <div class="about-grid">
+    <div class="about-copy">
+      <img class="profile-photo" src="adrianna.jpg" alt="Adrianna Land professional portrait">
+    </div>
+
     <div class="about-copy">
       <p>
         I'm Adrianna Land, a student at Baylor University's Hankamer
@@ -394,24 +531,23 @@ footer {
         branding, events, and social media.
       </p>
     </div>
-    <div class="info-card">
-      <h3>My Interests</h3>
-      <p>Brand Strategy & Marketing</p>
-      <p>Social Media & Content Creation</p>
-      <p>Events & Experiential Marketing</p>
-      <p>Entrepreneurship & Innovation</p>
-      <p>Creative Direction & Communication</p>
-      <h3 style="margin-top:25px;">Core Skills</h3>
-      <div class="skills">
-        <span class="skill">Social Media</span>
-        <span class="skill">Canva</span>
-        <span class="skill">Microsoft Excel</span>
-        <span class="skill">Branding</span>
-        <span class="skill">Communication</span>
-        <span class="skill">Content Creation</span>
-        <span class="skill">Marketing Strategy</span>
-        <span class="skill">Leadership</span>
-      </div>
+  </div>
+
+  <div class="info-card" style="margin-top:35px;">
+    <h3>My Interests & Core Skills</h3>
+    <p>Brand Strategy & Marketing</p>
+    <p>Social Media & Content Creation</p>
+    <p>Events & Experiential Marketing</p>
+    <p>Entrepreneurship & Innovation</p>
+    <div class="skills">
+      <span class="skill">Social Media</span>
+      <span class="skill">Canva</span>
+      <span class="skill">Microsoft Excel</span>
+      <span class="skill">Branding</span>
+      <span class="skill">Communication</span>
+      <span class="skill">Content Creation</span>
+      <span class="skill">Marketing Strategy</span>
+      <span class="skill">Leadership</span>
     </div>
   </div>
 </section>
@@ -420,60 +556,51 @@ footer {
   <div class="section-heading">
     <div class="eyebrow">Leadership & Experience</div>
     <h2>Where I've grown.</h2>
-    <p>Experiences that have helped me develop my communication,
-    organization, leadership, and marketing skills.</p>
+    <p>Experiences that have helped me develop my communication, organization, leadership, and marketing skills.</p>
   </div>
+
   <div class="experience-grid">
     <div class="experience-card">
       <div class="number">01 / LEADERSHIP</div>
       <h3>Alpha Phi</h3>
       <h4>Director of Social Media</h4>
-      <p>
-        Lead social media efforts and contribute to the chapter's
-        digital presence, visual identity, and member engagement.
-      </p>
+      <p>Contribute to the chapter's digital presence, visual identity, and member engagement through social media planning and content.</p>
       <ul>
         <li>Develop creative social media content.</li>
         <li>Support consistent branding and communication.</li>
         <li>Help showcase chapter events and experiences.</li>
       </ul>
     </div>
+
     <div class="experience-card">
       <div class="number">02 / LEADERSHIP</div>
       <h3>Alpha Phi</h3>
       <h4>Director of Primary Recruitment</h4>
-      <p>
-        Supported the planning and organization of primary
-        recruitment and helped create an intentional experience
-        for potential new members.
-      </p>
+      <p>Supported the planning and organization of primary recruitment and helped create an intentional experience for potential new members.</p>
       <ul>
         <li>Help coordinate recruitment activities.</li>
         <li>Contribute to creative themes and visual materials.</li>
         <li>Collaborate with chapter leadership.</li>
       </ul>
     </div>
+
     <div class="experience-card">
       <div class="number">03 / PROFESSIONAL</div>
       <h3>HOTWORX</h3>
       <h4>Sales Associate</h4>
-      <p>
-        Work in a customer-facing wellness environment, helping
-        members and prospective customers learn about services
-        and membership options.
-      </p>
+      <p>Work in a customer-facing wellness environment, helping members and prospective customers learn about services and membership options.</p>
       <ul>
         <li>Communicate with customers.</li>
         <li>Support sales and membership inquiries.</li>
         <li>Contribute to a positive customer experience.</li>
       </ul>
     </div>
+
     <div class="experience-card">
       <div class="number">04 / PROFESSIONAL DEVELOPMENT</div>
       <h3>Certifications</h3>
       <h4>Continuing Education</h4>
-      <p>Building technical and digital marketing skills through
-      professional certifications.</p>
+      <p>Building technical and digital marketing skills through professional certifications.</p>
       <ul>
         <li>Microsoft Office Specialist: Excel Associate</li>
         <li>HubSpot Social Media Marketing Certification</li>
@@ -486,10 +613,69 @@ footer {
   <div class="section-heading">
     <div class="eyebrow">Selected Work</div>
     <h2>Projects & Ideas.</h2>
-    <p>A look at the ideas and projects that bring my interests
-    in marketing, business, and entrepreneurship together.</p>
+    <p>A selection of projects that bring my interests in marketing, business, and entrepreneurship together.</p>
   </div>
+
   <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-tag">Marketing Research • A/B Testing</div>
+      <h3>Olipop vs. Poppi</h3>
+      <p>
+        Worked with a team to evaluate Olipop's Cherry Cola packaging
+        and explore whether a redesign could help the brand stand out
+        against Poppi. Developed a redesigned can and tested consumer
+        preference through an online A/B survey with 153 participants.
+      </p>
+      <div class="skills">
+        <span class="skill">A/B Testing</span>
+        <span class="skill">Consumer Research</span>
+        <span class="skill">Packaging Design</span>
+        <span class="skill">Data Analysis</span>
+      </div>
+      <span class="project-note">
+        The redesign received 60.98% preference compared with 54.93%
+        for the original. The difference was not statistically significant
+        (p = 0.4494).
+      </span>
+    </div>
+
+    <div class="project-card">
+      <div class="project-tag">Entrepreneurship • Business Development</div>
+      <h3>The Wellness Haus</h3>
+      <p>
+        Developed a boutique wellness studio business concept in Waco,
+        Texas, featuring memberships, drop-in classes, sauna rentals,
+        personal training, merchandise, and nutrition coaching.
+        Created five-year revenue and expense budgets, customer data
+        tools, membership analysis, and financial projections.
+      </p>
+      <div class="skills">
+        <span class="skill">Business Planning</span>
+        <span class="skill">Financial Modeling</span>
+        <span class="skill">Revenue Forecasting</span>
+        <span class="skill">Excel</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-tag">International Collaboration</div>
+      <h3>United States & Chile: COIL Project</h3>
+      <p>
+        Collaborated virtually with students in Chile through Zoom
+        meetings and cultural presentations. Both groups shared
+        perspectives on their countries, cultural values, and
+        communication styles. Researched Chilean business communication
+        norms and explored cross-cultural teamwork.
+      </p>
+      <div class="skills">
+        <span class="skill">Cross-Cultural Communication</span>
+        <span class="skill">Research</span>
+        <span class="skill">Presentations</span>
+        <span class="skill">Teamwork</span>
+      </div>
+    </div>
+
     <div class="project-card">
       <div class="project-tag">Entrepreneurship • Product Innovation</div>
       <h3>Student Productivity Wearable</h3>
@@ -505,21 +691,7 @@ footer {
         <span class="skill">Customer Research</span>
       </div>
     </div>
-    <div class="project-card">
-      <div class="project-tag">Marketing • Business Strategy</div>
-      <h3>Wellness Haus Business Concept</h3>
-      <p>
-        Explored a wellness business concept featuring membership
-        packages, fitness classes, sauna rentals, personal training,
-        merchandise, and nutrition coaching. Developed business
-        planning and financial assumptions around its services.
-      </p>
-      <div class="skills">
-        <span class="skill">Marketing Strategy</span>
-        <span class="skill">Business Planning</span>
-        <span class="skill">Financial Modeling</span>
-      </div>
-    </div>
+
   </div>
 </section>
 
@@ -528,6 +700,7 @@ footer {
     <div class="eyebrow">Education</div>
     <h2>My Academic Journey.</h2>
   </div>
+
   <div class="education-box">
     <div class="eyebrow">2024 – 2028</div>
     <h3>Baylor University</h3>
@@ -543,17 +716,21 @@ footer {
 </section>
 
 <section class="contact" id="contact">
-  <div class="eyebrow" style="color:#e5bdb3;">Let's Connect</div>
+  <div class="eyebrow">Let's Connect</div>
   <h2>Let's create something meaningful.</h2>
   <p>
-    I'm always interested in connecting with people, exploring
-    creative opportunities, and learning more about the world
-    of marketing and entrepreneurship.
+    I'm always interested in connecting with people, exploring creative
+    opportunities, and learning more about marketing and entrepreneurship.
   </p>
-  <a class="button" href="mailto:YOUR-EMAIL-HERE">EMAIL ME</a>
-  <p style="margin-top:20px;font-size:12px;">
-    LinkedIn: Add your professional profile link here.
-  </p>
+
+  <a class="button" href="resume.pdf" target="_blank" rel="noopener">
+    VIEW MY RESUME
+  </a>
+
+  <div class="contact-links">
+    <a href="mailto:adrianna.land06@gmail.com">adrianna.land06@gmail.com</a>
+    <a href="https://www.linkedin.com/in/adriannaland" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a>
+  </div>
 </section>
 
 <footer>
@@ -572,6 +749,44 @@ function closeMenu() {
   document.getElementById('navLinks').classList.remove('open');
   document.querySelector('.menu-toggle').setAttribute('aria-expanded', 'false');
 }
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+
+  const button = document.getElementById('themeToggle');
+  const dark = theme === 'dark';
+
+  button.textContent = dark ? '☀ Light' : '☾ Dark';
+  button.setAttribute(
+    'aria-label',
+    dark ? 'Switch to light mode' : 'Switch to dark mode'
+  );
+}
+
+function toggleTheme() {
+  const current = document.documentElement.getAttribute('data-theme') || 'light';
+  const next = current === 'dark' ? 'light' : 'dark';
+
+  applyTheme(next);
+
+  try {
+    localStorage.setItem('adrianna-portfolio-theme', next);
+  } catch (error) {
+    // Theme still changes for the current visit if storage is unavailable.
+  }
+}
+
+(function initializeTheme() {
+  let savedTheme = 'light';
+
+  try {
+    savedTheme = localStorage.getItem('adrianna-portfolio-theme') || 'light';
+  } catch (error) {
+    // Light mode remains the default.
+  }
+
+  applyTheme(savedTheme);
+})();
 </script>
 
 </body>
